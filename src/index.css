@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 100% 98%;
+    --foreground: 25 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 15%;
+
+    --primary: 35 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 45 30% 94%;
+    --muted-foreground: 25 20% 45%;
+
+    --accent: 158 64% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 30% 88%;
+    --input: 35 30% 88%;
+    --ring: 35 95% 55%;
+
+    --radius: 1rem;
+
+    /* Custom colors */
+    --gold: 43 96% 56%;
+    --gold-light: 45 100% 70%;
+    --gold-dark: 35 90% 45%;
+    
+    --sky: 199 89% 48%;
+    --sky-light: 199 89% 65%;
+    --sky-dark: 199 89% 35%;
+    
+    --teal: 168 76% 42%;
+    --teal-light: 168 76% 55%;
+    
+    --coral: 16 85% 60%;
+    --coral-light: 16 85% 75%;
+    
+    --cream: 45 100% 98%;
+    --cream-dark: 40 60% 92%;
+    
+    --forest: 142 55% 40%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(45 100% 98%) 0%, hsl(40 80% 95%) 50%, hsl(35 70% 92%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 96% 56%) 0%, hsl(35 95% 55%) 100%);
+    --gradient-sky: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(199 89% 38%) 100%);
+    --gradient-section: linear-gradient(180deg, hsl(45 100% 98%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(35 95% 55%) 0%, hsl(16 85% 60%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(35 95% 55% / 0.15);
+    --shadow-card: 0 8px 30px -5px hsl(25 30% 15% / 0.1);
+    --shadow-button: 0 4px 15px -2px hsl(35 95% 55% / 0.4);
+    --shadow-glow: 0 0 40px -5px hsl(35 95% 55% / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+  
+  .text-gradient-sky {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-sky);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+  
+  .bg-gradient-sky {
+    background: var(--gradient-sky);
+  }
+  
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+  
+  .container-narrow {
+    @apply max-w-4xl mx-auto;
+  }
+  
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+}
