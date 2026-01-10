@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, BookOpen, Heart } from "lucide-react";
 import logo from "@/assets/logo.png";
 import creationImg from "@/assets/creation-illustration.jpeg";
+import { FacebookEvents } from "@/lib/facebook-pixel";
 
 const HOTMART_LINK = "https://pay.hotmart.com/K103047546V?checkoutMode=10&bid=1767909334615";
 
@@ -77,7 +78,16 @@ export const HeroSection = () => {
                 size="xl" 
                 asChild
               >
-                <a href={HOTMART_LINK} target="_blank" rel="noopener noreferrer">
+                <a 
+                  href={HOTMART_LINK} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    // Rastrea el clic en el botón de compra
+                    FacebookEvents.trackButtonClick("Quiero este Ebook");
+                    FacebookEvents.trackInitiateCheckout();
+                  }}
+                >
                   <Sparkles className="mr-2" />
                   ¡Quiero este Ebook!
                 </a>
